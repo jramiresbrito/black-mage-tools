@@ -34,3 +34,5 @@ The sprites saved in `art/*.json` are the ones released. Running the scripts aga
 ## Whose work this is
 
 The game is madhermit's, under [the MIT license of its store](versions/LICENSE), and so are the copies in `versions/` and the pieces of it inside the patches. Omalauncher, its widget language and `owl.jar` are Simon Schubert's. The tools were written with Claude Code.
+
+The tools are under the [MIT license](LICENSE): use and change them freely, and keep the copyright notice as credit.
