@@ -1,0 +1,9 @@
+work/
+out/
+profiler/lib/
+profiler/cp.txt
+*.class
+__pycache__/
+*.log
+style.toml.bak
+shots/

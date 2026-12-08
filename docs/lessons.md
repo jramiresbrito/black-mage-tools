@@ -1,0 +1,34 @@
+# What we learned building Black Mage's tools
+
+## Drawing (`art/`)
+- Don't ask a language model for pixels. Ask for a program that makes them: it can't place 4,704 letters, but it can place 31 capsules.
+- Round the light to a few shades per material. That is what makes it look drawn.
+- Volume alone looks like nobody. The face is 45 flat details, placed by hand.
+- Pictures can't show the direction of a movement. Every walk was a moonwalk from 9.0 to 9.0.3, and no still showed it.
+- **Make a generator deterministic before you trust it.** `max(set(x), key=x.count)` breaks a tie by hash order, which Python changes on every run, so one to four pixels of some sprites changed each time. `max(x, key=x.count)` doesn't. It only showed when this repository first compared the output with the saved sprites.
+
+## Building (`patches/`)
+- A patch that says which text it replaces and how often it expects to find it (`assert t.count(a) == n`) fails loudly when the game has changed underneath it. Most mistakes stopped there.
+- Keep the hash of what a build should give. All three versions here come out byte for byte as released.
+- Start from what's released, not from your last build. 9.0.4 was first built on 9.0.2, when the maintainer had already released 9.0.3 with changes of their own.
+
+## Measuring (`profiler/`)
+- If the platform has no profiler, look for its engine as a library, and run the real thing in a harness.
+- Ask when a number is written. A warning logged as an average crosses 4 ms always says about 4.
+- Counts beat times on a phone, whose speed changes by the minute. But the platform judges time.
+- Check that what you measure runs: one benchmark's scenes wore the wrong outfit, so the new code was never drawn.
+- After fixing the real cost, try removing the clever fix that came before it.
+
+## Testing (`playtests/`, `profiler/Same.java`, `profiler/Scenes.java`)
+- **A test has to fail first.** Put the bug back, see the test catch it, then test the fix. `last.py` does both.
+- Before comparing two versions' pictures, compare the old one with itself. That is the noise (`regress.py`).
+- Ask the game for its values rather than reading them off the screen: a `probe` state whose handler writes them out as JSON (`rules.py`).
+- Stop the clock, so one scene always draws the same picture.
+- **A test can hurt what it tests.** Loading dozens of copies of the game on a phone short of memory is the likely reason the launcher restarted, with the terminal inside it. The test that survived loads two, waits between them, and flushes every line to disk.
+- A timestamp is only good with the clock that made it. Store how long something has played rather than when it began (`p74_v904.py`).
+- Test in proportion: comparing 34,080 moments for a hundred-line fix cost more time than the fix.
+
+## Balancing (`balance/`)
+- A model of 50 lines is enough to compare three sets of numbers before anyone plays one.
+- Simulate the choice, not only the fight. The Druid's question is whether to fight on the way to a boss or dodge, so the table has both.
+- The model is hand-written from the rules, so it shows where a class is impossible or trivial, and not how it feels. That still takes playing.
