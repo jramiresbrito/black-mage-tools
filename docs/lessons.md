@@ -31,9 +31,11 @@
 - A timestamp is only good with the clock that made it. Store how long something has played rather than when it began (`p74_v904.py`).
 - Work out a pose from the movement. A pet whose place and pose came from different rules slid across the room sitting down. `Motion.java` follows such things over time, which stills can't.
 - Give a question one answer. Which way the hero faces was worked out in about ten places, and they disagreed in a fight.
+- To film the game, load it once and move its clock (`showcase/rec905.py`), rather than load it again for every picture.
 - Test in proportion: comparing 34,080 moments for a hundred-line fix cost more time than the fix.
 
 ## Balancing (`balance/`)
+- Real-world data makes a nice backdrop and a bad gate. A quest that waited for dry weather could wait for weeks, and the player couldn't do anything about it.
 - A model of 50 lines is enough to compare three sets of numbers before anyone plays one.
 - Simulate the choice, not only the fight. The Druid's question is whether to fight on the way to a boss or dodge, so the table has both.
 - The model is hand-written from the rules, so it shows where a class is impossible or trivial, and not how it feels. That still takes playing.
