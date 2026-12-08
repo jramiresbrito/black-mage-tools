@@ -6,7 +6,7 @@ The code behind my work on [Black Mage](https://github.com/SimonSchubert/omarchy
 |---|---|---|
 | `art/` | Draws sprites from lit capsules. No pixel is placed by hand | `knightart.py`: the renderer, class `K` |
 | `patches/` | Each change to the game as a script that edits the last version | `p70_heroes.py`, `p74_v904.py` |
-| `profiler/` | Counts and times what the game draws, outside the launcher; compares two versions | `Prof.java`, `Same.java`, `Scenes.java` |
+| `profiler/` | Counts and times what the game draws, outside the launcher; compares two versions | `Prof.java`, `Same.java`, `Scenes.java`, `Motion.java`; `frames.py` renders moments in the launcher |
 | `balance/` | Plays thousands of simulated trips, to tune a class | `table.py`; `druid.csv` is its result |
 | `playtests/` | Checks the game's rules while it runs on the phone | `rules.py`, `last.py` |
 | `showcase/` | Records scenes as GIFs, videos and store pictures | `cap.py`, `artgif.py` |

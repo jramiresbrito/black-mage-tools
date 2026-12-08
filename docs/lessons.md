@@ -5,6 +5,9 @@
 - Round the light to a few shades per material. That is what makes it look drawn.
 - Volume alone looks like nobody. The face is 45 flat details, placed by hand.
 - Pictures can't show the direction of a movement. Every walk was a moonwalk from 9.0 to 9.0.3, and no still showed it.
+- Attach things to what holds them. A bow drawn at a fixed spot floats as soon as the arm swings. Drawing the hand again, over the grip, is what makes it look held.
+- Art made by code can answer questions about itself: where the hand is in each frame comes from the script that drew it.
+- Look for a new pose in the old ones. A back view with raised arms is the front view's arms with the middle of the back view over it, at no cost in image bytes.
 - **Make a generator deterministic before you trust it.** `max(set(x), key=x.count)` breaks a tie by hash order, which Python changes on every run, so one to four pixels of some sprites changed each time. `max(x, key=x.count)` doesn't. It only showed when this repository first compared the output with the saved sprites.
 
 ## Building (`patches/`)
@@ -26,6 +29,8 @@
 - Stop the clock, so one scene always draws the same picture.
 - **A test can hurt what it tests.** Loading dozens of copies of the game on a phone short of memory is the likely reason the launcher restarted, with the terminal inside it. The test that survived loads two, waits between them, and flushes every line to disk.
 - A timestamp is only good with the clock that made it. Store how long something has played rather than when it began (`p74_v904.py`).
+- Work out a pose from the movement. A pet whose place and pose came from different rules slid across the room sitting down. `Motion.java` follows such things over time, which stills can't.
+- Give a question one answer. Which way the hero faces was worked out in about ten places, and they disagreed in a fight.
 - Test in proportion: comparing 34,080 moments for a hundred-line fix cost more time than the fix.
 
 ## Balancing (`balance/`)
