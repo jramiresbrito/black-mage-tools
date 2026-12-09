@@ -1,6 +1,6 @@
 # the hero on the phone, moment by moment, the clock stopped at each. usage: frames.py <widget.owl> <cls> <job> <robe> <home|walk|JSON of D> <out.png> <T>...
 # Puts a widget called bm-look-<number> in the launcher for a moment, and takes it away again: a new name each time, as the launcher
-# keeps the values of a name it knows. CROP=x0,y0,x1,y1 and OWN=id,id are options.
+# keeps the values of a name it knows. SIZE=6x3, CROP=x0,y0,x1,y1 and OWN=id,id are options.
 # The bottom of the tile, which shows the calendar, is cut off: never publish a picture without that.
 import re,sys,json,subprocess,os,time
 from PIL import Image
@@ -11,7 +11,7 @@ if mode=='walk': D=dict(json.load(open(H+'scenes/p-walk.json'))['D'])
 elif mode!='home': D=json.loads(mode)
 own=['black','default','archer','elven','quiver','druid','knight','kn-iron','kn-shield2','staff',job,robe]+[x for x in os.environ.get('OWN','').split(',') if x]
 st=dict(cls=cls,job=job,robe=robe,xp=1500,gil=3000,arrows=60,seenNews='99',owned=own)
-s0=open(src).read().replace('  size: 6x4\n','  size: 6x6\n',1); n=f'bm-look-{os.getpid()}.owl'; f=W+n; ims=[]
+s0=open(src).read().replace('  size: 6x4\n','  size: %s\n'%os.environ.get('SIZE','6x6'),1); n=f'bm-look-{os.getpid()}.owl'; f=W+n; ims=[]
 for k,v in st.items():
     s0,c=re.subn(r'(?m)^(  state %s = ).*?( persist)?$'%k,lambda m:m[1]+json.dumps(v),s0); assert c==1,(k,c)
 try:

@@ -17,7 +17,7 @@ The code behind my work on [Black Mage](https://github.com/SimonSchubert/omarchy
 
 ```sh
 cd art && mkdir -p shots && python3 knightart.py       # draws the Knight into knight.json and shots/. Needs Pillow
-./build.sh 9.0.4                                       # rebuilds a version in work/ and checks it: 9.0, 9.0.2 or 9.0.4
+./build.sh 9.0.5                                       # rebuilds a version in work/ and checks it: 9.0, 9.0.2, 9.0.4 or 9.0.5
 python3 balance/table.py > druid.csv                   # two minutes on a phone
 
 # the profiler: Java 17, and a clone of SimonSchubert/omarchy-widgets beside this one
