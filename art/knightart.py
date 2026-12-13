@@ -108,7 +108,12 @@ def torso(k,x,y,view):
     for q in (-1,1): k.cap(x+q*(w+2),y+12,4.6,x+q*(w+4.4),y+19,4,2,'s')
     k.cap(x,y+6,5.2,x,y+20,5.8,5,'r'); k.cap(x-w-4.5,y+10.5,2.6,x+w+4.5,y+10.5,2.6,9,'l'); k.ball(x,y+10.5,3.4,10,'g')
     f=2 if view=='side' else 0
-    k.line([(x+f,y+14),(x+f,y+23)],'y',1.6); k.line([(x+f-3,y+17),(x+f+3,y+17)],'y',1.5)
+    if EMBLEM=='sun':
+        # the Paladin's: a gold sun, its rays round a bright disc
+        cx,cy=x+f,y+18
+        for a in range(8): ca,sa=math.cos(a*math.pi/4),math.sin(a*math.pi/4); k.line([(cx+ca*3.2,cy+sa*3.2),(cx+ca*(5 if a%2==0 else 4.3),cy+sa*(5 if a%2==0 else 4.3))],'y',1.1)
+        k.ell(cx,cy,2.4,2.4,'y'); k.ell(cx-.5,cy-.5,1.1,1.1,'z')
+    else: k.line([(x+f,y+14),(x+f,y+23)],'y',1.6); k.line([(x+f-3,y+17),(x+f+3,y+17)],'y',1.5)
     k.line([(x-w-6,y-3),(x-3+f,y+2),(x+f,y+4),(x+3+f,y+2),(x+w+6,y-3)],'y',1.3); k.line([(x+f,y-4),(x+f,y+5)],'G',1)
 def pauldron(k,x,y,q,z=9):
     k.ball(x,y,7.6,z,'s'); k.cap(x+q*1.6,y+4.6,5.6,x+q*2.2,y+6,5,z-1.6,'s')
@@ -132,6 +137,8 @@ def back(step=0):
     leg(k,36.4,82,35,101.6 if step<=0 else 97,-1,False); leg(k,47.6,82,49,101.6 if step>=0 else 97,-1,False)
     torso(k,42,69+by,'back'); cape(k,42,64+by,'back',step*3); pauldron(k,27.5,66+by,-1); pauldron(k,56.5,66+by,1)
     k.line([(33,70+by),(31,92)],'r',1.4); k.line([(42,72+by),(42,95)],'r',1.4); k.line([(51,70+by),(53,92)],'r',1.4); k.line([(24,94),(33,97),(42,98),(51,97),(60,94)],'y',1.4)
+    if EMBLEM=='sun':
+        for a in range(12): ca,sa=math.cos(a*math.pi/6),math.sin(a*math.pi/6); k.line([(42+ca*5.6,80+by+sa*6.4),(42+ca*(8 if a%2==0 else 7),80+by+sa*(9 if a%2==0 else 7.8))],'y',1.1)
     k.ell(42,80+by,4.6,5.4,'y'); k.ell(42,80+by,3,3.8,'s')
     helm(k,42,43+by,'back'); plume(k,42,25+by,z=30); return k.render()
 def side(p=None,lunge=0):
@@ -160,6 +167,7 @@ def shield(kind):
         k.poly(pts,'y'); k.line([(3,4),(13,2.4),(23,4)],'z',1.2); k.poly(inn,'D'); k.poly([(p if p[0]<=13 else (13,p[1])) for p in inn],'F')
         k.poly([(11,4),(15,4),(15,26),(13,27),(11,26)],'t'); k.poly([(4,10),(22,10),(22,14),(4,14)],'t'); k.line([(11.4,5),(11.4,25)],'u',1); k.ell(13,12,3,3,'y'); k.ell(12.5,11.5,1.6,1.6,'z')
     return k.render(pw,ph)
+EMBLEM='cross'   # the tabard's: 'cross' (the Knight), 'sun' (the Paladin)
 PAL=dict(o='#0a0812',A='#1c2030',B='#363c50',C='#555d74',D='#7c869e',E='#a2acc0',F='#c8d0de',G='#f4f8ff',r='#4a0c18',s='#7a1420',t='#a8202c',u='#cc3438',v='#ec5c54',h='#a06848',i='#d09a70',j='#f0c498',k='#ffdcb4',J='#ee9c80',x='#7a5218',y='#d8a032',z='#ffe288',l='#3a2214',m='#6a4226',n='#946238',q='#14121c',p='#2c2a38',a='#22242e',b='#3c404e',c='#5c6272',d='#868c9c',e='#1a1220',f='#5a4468',w='#ffffff')
 def frames():
     return dict(F=front(),FW=front(1),FX=front(-1),FN=front(0,False),B=back(),BW=back(1),BX=back(-1),S0=side(0),S1=side(.25),S2=side(.5),S3=side(.75),L=side(None,1),U=side(None,-.5),T=sit(),H1=shield(1),H2=shield(2))
