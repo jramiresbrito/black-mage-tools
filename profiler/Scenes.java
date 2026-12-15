@@ -2,11 +2,13 @@
 // goes back to the tile, then loads the widget again (the states stay, the clock starts over). java -cp ... Scenes <widget.owl>...
 import dev.omalauncher.widgets.lang.*; import java.nio.file.*; import java.util.*;
 public class Scenes extends Fps {
+  // press2: the button tapped twice before the view is drawn again (a second tap on a button that the first took away)
+  int presses=1;
   String mark; boolean seen; String around(int pos,int n){ return src.substring(Math.max(0,pos),Math.min(src.length(),pos+n)); }
   void draw(WNode.Draw n,Env env){ if(src.startsWith(n.getOp(),n.getPos())?around(n.getPos(),260).split("\n")[0].contains(mark):src.substring(src.lastIndexOf('\n',n.getPos())+1,src.indexOf('\n',n.getPos())).contains(mark)) seen=true; if(n.getChildren()!=null) paint(n.getChildren(),env); }
   boolean shown(){ seen=false; List<Object[]> cs=new ArrayList<>(); find(p.getRoot(),root,cs); for(Object[] c:cs) try{ paint(((WNode.Element)c[0]).getChildren(),((Env)c[1]).child(num(398),num(414))); }catch(Throwable x){ err=""+x; } return seen; }
   String err=""; void set(String json){ Obj o=(Obj)Json.INSTANCE.parse(json); for(var e:o.getFields().entrySet()) write(slot(e.getKey()),e.getValue()); }
-  boolean press(List<WNode> l,Env env,String key){ for(WNode n:l){ if(n instanceof WNode.Element e){ if(e.getKind().equals("Button")&&e.getHandlers().get("onTap")!=null&&around(e.getPos(),150).contains(key)){ e.getHandlers().get("onTap").getRun().invoke(env,List.of()); return true; } if(press(e.getChildren(),env,key)) return true; }
+  boolean press(List<WNode> l,Env env,String key){ for(WNode n:l){ if(n instanceof WNode.Element e){ if(e.getKind().equals("Button")&&e.getHandlers().get("onTap")!=null&&around(e.getPos(),150).contains(key)){ for(int r=0;r<presses;r++) e.getHandlers().get("onTap").getRun().invoke(env,List.of()); return true; } if(press(e.getChildren(),env,key)) return true; }
       else if(n instanceof WNode.If i){ if(press(truthy(budget.eval(i.getCond(),env))?i.getThen():i.getOrElse(),env,key)) return true; }
       else if(n instanceof WNode.Lets t){ if(press(t.getChildren(),env.lets(t.getValues()),key)) return true; }
       else if(n instanceof WNode.For f){ List<Value> v=Builtins.INSTANCE.iterable(budget.eval(f.getList(),env)); for(int i=0;i<v.size();i++) if(press(f.getBody(),env.child(v.get(i),num(i)),key)) return true; } } return false; }

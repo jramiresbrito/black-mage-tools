@@ -84,6 +84,8 @@ public class Play extends Motion {
         case "wait" -> { double s = Double.parseDouble(arg); for (int k = 0; k < Math.round(s * 60); k++) g.tick(1 / 60.0); }
         // the tile, then the window it opens (its screen)
         case "press" -> { if (!g.press(g.p.getRoot(), g.root, arg) && !g.press(g.p.getScreen(), g.root, arg)) System.out.println("  ! no button: " + arg); g.settle(); }
+        // two taps on it before the view is drawn again, as a quick double tap on a phone can land
+        case "press2" -> { g.presses = 2; boolean ok = g.press(g.p.getRoot(), g.root, arg) || g.press(g.p.getScreen(), g.root, arg); g.presses = 1; if (!ok) System.out.println("  ! no button: " + arg); g.settle(); }
         case "tapscreen" -> { String[] q = arg.split("\\s+"); if (!g.tap(g.p.getScreen(), g.root, Double.parseDouble(q[0]), Double.parseDouble(q[1]))) System.out.println("  ! no canvas to tap in the screen"); g.settle(); }
         case "tap" -> { String[] q = arg.split("\\s+"); if (!g.tap(g.p.getRoot(), g.root, Double.parseDouble(q[0]), Double.parseDouble(q[1]))) System.out.println("  ! no canvas to tap"); g.settle(); }
         case "tapd" -> { String[] q = arg.split("\\s+"); double x = g.num(q[0]) - g.num(q[1]) + (q.length > 4 ? Double.parseDouble(q[4]) : 0), y = g.num(q[2]) - g.num(q[3]) + (q.length > 5 ? Double.parseDouble(q[5]) : 0);
