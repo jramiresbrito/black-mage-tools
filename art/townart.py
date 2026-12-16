@@ -4,7 +4,8 @@
 # Materials and their ramps (dark to light): k skin, h hair, a main cloth, b second cloth, c trim, l leather,
 # s steel, g gold, p paper/bread/linen. Flat letters: e eye, w eye-shine, b- brow (B), J blush, u mouth, Y Z glow,
 # and per-person flower/fruit colors 1-4.
-#   python3 townart.py          -> town.json (letter grids) + shots/town.png (a contact sheet)
+#   python3 townart.py [names]  -> town.json (letter grids), the game's sheet (SHEET), shots/town.png (a contact sheet);
+#                                  with names, only their contact sheet
 import math, json, sys
 import knightart as ka
 from knightart import K, PW, PH
@@ -150,7 +151,8 @@ def body(k, sp, p, pose=None):
 
 def hand(sp, q, walk, by, pose):
     pr = sp.get('prop')
-    if pr in ('lantern', 'halberd', 'parasol', 'staff'): return 49, 76 + by
+    # what's held upright is held out in front, clear of the head
+    if pr in ('lantern', 'halberd', 'parasol', 'staff'): return 57, 76 + by
     if pr == 'basket': return 50, 82 + by
     if pr in ('book', 'mug', 'wares'): return (52, 70 + by) if pose != 1 else (55, 62 + by)
     if pr == 'bread': return 47, 76 + by
@@ -221,6 +223,7 @@ def palette(sp):
     return P
 
 HAT = [None]
+SHEET = '/root/src/bm/13/townfolk.webp'
 SKIN = ['#f6d2b0', '#e0a880', '#b87850', '#8a5434']
 # the people of Lumen: who they are, what they wear, what they carry
 FOLK = {
@@ -264,7 +267,16 @@ if __name__ == '__main__':
     with Pool(8) as pool: rows = pool.starmap(person, [(sp, p, pose) for _, sp, p, pose in jobs])
     F = {}
     for (n, sp, p, pose), r in zip(jobs, rows): F[n + str(int(p * 4) if p is not None else pose)] = r
-    if not only: json.dump(F, open('town.json', 'w'))
+    if not only:
+        json.dump(F, open('town.json', 'w'))
+        # the game's sheet: a row per person (the walkers', then those at work), 4 frames of 70 x 87 a row, a clear
+        # pixel round each; lossless WebP
+        import io
+        order = list(FOLK) + list(KEEP); sheet = Image.new('RGBA', (4 * (PW + 2), len(order) * (PH + 2)))
+        for j, n in enumerate(order):
+            for i in range(4):
+                if n + str(i) in F: sheet.paste(img(F[n + str(i)], pal_of(n)), (i * (PW + 2) + 1, j * (PH + 2) + 1))
+        sheet.save(SHEET, 'WEBP', lossless=True, quality=100, method=6)
     z = 3; names = list(dict.fromkeys(j[0] for j in jobs)); im = Image.new('RGB', (PW * z * 4, PH * z * len(names)), '#38342f')
     for j, n in enumerate(names):
         pl = pal_of(n)
